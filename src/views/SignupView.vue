@@ -51,7 +51,7 @@
 
     const email = ref('');
     const password = ref('');
-    const passwordText = ref("8–14 characters; starts with an uppercase letter; at least two lowercase letters, one number and one underscore (_).");
+    const passwordText = ref ("8–14 characters; starts with an uppercase letter; at least two lowercase letters, one number and one underscore (_).");
     const emailError = ref('');
 
     function handleSubmit() {
