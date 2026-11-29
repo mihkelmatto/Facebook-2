@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@vue/devtools-api": "^8.2.1",
+    "express": "^5.3.0",
+    "nodemon": "^3.1.11",
     "pinia": "^4.1.0",
     "vue": "^3.5.42",
     "vue-router": "^5.4.0"
