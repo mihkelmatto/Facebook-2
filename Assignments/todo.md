@@ -1,25 +1,47 @@
-# Homework 3 requirements
-You are required to create your app using Vue + Vuex techniques
-The term "page" might mean a view or a single page component (SPC).
+# Homework 4 requirements
+The main aim of this homework is to assess your capabilities concerning the use of Node.js, PostgreSQL database, JWT (Json web token), and Vue.js to create the front-end and back-end of a simple “secure” App.
 
-## home page
+a "protected" page means that only authenticated users can reach/access it.
+
+Postgresql password: Facebook2
+
+## Home
+- is a protected page
+- automatically fetches and presents all psts from the database (1 point)
+- each listed post should be clickable, on which it should redirect you to a "post" page. (0.5 points)
+- includes a functional logout button which redirects to login (1 point)
+    + redirects
+    - authentication
+
++ includes a link to addpost (0.5 points)
++ includes a button that deletes all posts from the database (2 points)
+- should look close enough to the figure
+
+## post
+- is a protected page (0.5 points)
+- should fetch and present a specific post from the database (1 point)
+- button to update the post
+- button to delete the post
+
+## addpost
+- is a protected page (0.5 points)
+- should look close enough to the figure
+
+## Contact us
+- contains basic contact us information
+
+## Signup
+- on register, sends the credentials to the server (2 points)
+    - the server checks if the user exists, and if not, adds the information to the database 
+    - the page should look close enough the the figure
+
+## login
+- on login, authenticates the user and redirects to home. (2 points)
+    + the login page should contain a button that redirects to signup
+    - the page should look close enough to the figure
 
 ## done
-+ the header should be a component that appears on both "pages". (2 points)
-+ home page has a structure shown in the instructions (0 points)
-+ post has to be a component that relies on vuex global store to aquire/fetch its content information (3 points)
-+ post should have a like button accompanied with the number of likes (2 points)
-+ signup page has a structure shown in the instructions (0 points)
-+ the signup "page" should include a form that contains all required elements (1 point)
-+ password validation on the signup page (3 points)
-+ overall styling of the app (1 point)
-+ the footer should be a component that appears on both "pages". (1 point)
-+ add a button to the main page that resets the number of likes in all posts to zero (2 points)
 
-Do not forget to push all your changes to your repository.  
-At least one “commit” from every team member. 
 
 # other
 - add loading variables // queue to stores.
-- test if API still works
-- write files
