@@ -1,0 +1,174 @@
+import express from 'express';
+import { pool } from './database.js';
+
+const app = express(); 
+app.use(express.json());
+
+/*
+    Updates or creates a user
+    - if email exists: update
+    - else: create
+*/
+app.put('/api/userdata', async (req, res) => {
+    const {username, email, password} = req.body;
+
+    const result = await pool.query(
+        `insert into users(username, email, password)
+        values ($1, $2, $3)
+        on conflict (email)
+        do update set
+            username = EXCLUDED.username,
+            password = EXCLUDED.password
+        returning *
+        `,
+        [username, email, password]
+    );
+
+    res.status(200).json({
+        success: true,
+        data: result.rows
+    })
+
+    console.log(`Request processed: ${req.url}`);
+})
+
+/*
+    Updates or creates a post
+    
+    required values by action (use -1 for missing values):
+    - update:     id, description
+    - new:        userid, description
+*/
+
+app.put('/api/postsdata', async (req, res) => {
+    const { id, userid, description } = req.body;
+
+    let result = {};
+    // new post
+    if(id === -1){
+        result = await pool.query(
+            `insert into posts(userid, description)
+            values ($1, $2)
+            returning *
+            `,
+            [userid, description]
+        );
+    }
+    // update post
+    else{
+        result = await pool.query(
+            `update posts
+                set description = $2
+                where id = $1
+                returning *
+            `,
+            [id, description]
+        );
+    }
+
+    res.status(200).json({
+        success: true,
+        data: result.rows
+    })
+
+    console.log(`Request processed: ${req.url}`);
+})
+
+/*
+    Adds or removes a like based on liked = true / false
+*/
+
+app.put('/api/likedata', async (req, res) => {
+    const { userid, postid, liked } = req.body;
+
+    let result = {};
+
+    if(liked){
+        result = await pool.query(
+            `insert into post_likes(userid, postid)
+            values($1, $2)
+            on conflict do nothing`,
+            [userid, postid]
+        );
+    }
+    else{
+        result = await pool.query(
+            `delete from post_likes
+            where userid = $1 and postid = $2
+            returning *`,
+            [userid, postid]
+        );
+    }
+
+    res.status(200).json({
+        success: true,
+        data: result.rows
+    })
+
+    console.log(`Request processed: ${req.url}`);
+})
+
+/*
+    finds userdata based on email
+*/
+
+app.get('/api/userdata', async (req, res) => {
+    const { email } = req.query;
+
+    const result = await pool.query(
+        `SELECT * FROM users
+            where email = $1`,
+        [email]
+    );
+
+    res.status(200).json({
+        success: true,
+        data: result.rows
+    })
+    console.log(`Request processed: ${req.url}`);
+});
+
+/*
+    finds all posts's data
+*/
+app.get('/api/postsdata', async (req, res) => {
+
+    const result = await pool.query(
+        `select * from posts`
+    );
+
+    res.status(200).json({
+        success: true,
+        data: result.rows
+    })
+    console.log(`Request processed: ${req.url}`);
+});
+
+/*
+    Finds likedata for a single post, and if the user has liked it
+*/
+app.get('/api/likedata', async (req, res) => {
+    const { userid, postid } = req.query;
+    
+    const result = await pool.query(
+        `select * from post_likes
+        where postid = $1`,
+        [postid]
+    );
+
+    const isLiked = result.rows.some(
+        like => like.userid == userid
+    );
+
+    res.status(200).json({
+        success: true,
+        isLiked: isLiked,
+        data: result.rows
+    })
+
+    console.log(`Request processed: ${req.url}`);
+});
+
+app.listen(3000, () =>{
+    console.log("server listening on port 3000");
+});

@@ -7,15 +7,14 @@ Postgresql password: Facebook2
 
 ## Home
 - is a protected page
-- automatically fetches and presents all psts from the database (1 point)
+- automatically fetches and presents all posts from the database (1 point)
 - each listed post should be clickable, on which it should redirect you to a "post" page. (0.5 points)
 - includes a functional logout button which redirects to login (1 point)
     + redirects
     - authentication
 
 + includes a link to addpost (0.5 points)
-+ includes a button that deletes all posts from the database (2 points)
-- should look close enough to the figure
+- includes a button that deletes all posts from the database (2 points)
 
 ## post
 - is a protected page (0.5 points)
