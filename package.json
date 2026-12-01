@@ -11,8 +11,11 @@
   },
   "dependencies": {
     "@vue/devtools-api": "^8.2.1",
+    "argon2": "^0.45.2",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
     "nodemon": "^3.1.11",
     "pg": "^8.23.1",
     "pinia": "^4.1.0",
@@ -26,5 +29,8 @@
   },
   "engines": {
     "node": "^26.13.0"
+  },
+  "allowScripts": {
+    "argon2@0.45.2": true
   }
 }

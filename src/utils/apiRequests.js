@@ -16,6 +16,8 @@ const apiUrl = (api) => {
             return BASE_URL + "api/postsdata";
         case "LIKEDATA":
             return BASE_URL + "api/likedata";
+        case "AUTH":
+            return BASE_URL + "api/auth";
         default:
             return "";
     }
@@ -31,6 +33,18 @@ export async function get(api, params = {}){
 export async function put(api, body){
     const req = {
         method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: body
+    }
+
+    return await request(apiUrl(api), req);
+}
+
+export async function post(api, body){
+    const req = {
+        method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },

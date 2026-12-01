@@ -3,36 +3,44 @@
     apiClient -> apiRequests -> server
 */
 
-import { get, put } from "./apiRequests.js";
+import { get, put, post } from "./apiRequests.js";
 
 // const data = await updateUser("Severus Snape", "severus@gmail.com", "123");
 // const data = await getUserData("severus@gmail.com", "123");
 // const data = await updatePost(1, -1, "new description text");
 // const data = await getPostsData();
 // const data = await updateLikeData(1, 1, true);
+// const data = await getLikeData(1, 1);
 
-const data = await getLikeData(1, 1);
+const data = await auth("severus@gmail.com", "123");
 
 console.log(data);
+
+async function auth(email, password){
+    return await post(
+        "AUTH",
+        JSON.stringify({ email: email, password: password })
+    );
+}
 
 async function getUserData(email, password){
     return await get(
         "USERDATA",
-        { email: email, password: password }
+        JSON.stringify({ email: email, password: password })
     );
 }
 
 async function getPostsData(){
     return await get(
         "POSTSDATA",
-        {}
+        JSON.stringify({})
     );
 }
 
 async function getLikeData(userid, postid){
     return await get(
         "LIKEDATA",
-        { userid, postid }
+        JSON.stringify({ userid, postid })
     );
 }
 

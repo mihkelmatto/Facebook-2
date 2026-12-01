@@ -1,8 +1,15 @@
-import express from 'express';
 import { initDatabase, pool } from './database.js';
+import express from 'express';
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
+import * as argon2 from 'argon2';
 
 const app = express(); 
+
 app.use(express.json());
+app.use(cookieParser());
+app.use(cors({origin: 'http://localhost:8080', credentials: true}));
+
 await startServer();
 
 async function startServer(){
@@ -19,6 +26,40 @@ async function startServer(){
     }
 }
 
+/*
+    Authenticates an existing user
+*/
+
+app.post('/api/auth', async (req, res) => {
+    const { email, password } = req.body;
+
+    const result = await pool.query(
+        `
+        select * from users
+        where email = $1
+        `,
+        [email]
+    );
+
+    const response = {
+        authenticated: false
+    };
+
+    if(result.rowCount === 1){
+        const oldHash = result.rows[0].password;
+        const valid = await argon2.verify(oldHash, password);
+
+        if(valid){
+            response.authenticated = true;
+        }
+    }
+
+    res.status(200).json({
+        success: true,
+        data: response
+    })
+    console.log(`Request processed: ${req.url}`);
+});
 
 /*
     Updates or creates a user
@@ -28,6 +69,7 @@ async function startServer(){
 
 app.put('/api/userdata', async (req, res) => {
     const {username, email, password} = req.body;
+    const hashedPassword = await argon2.hash(password);
 
     const result = await pool.query(
         `insert into users(username, email, password)
@@ -38,7 +80,7 @@ app.put('/api/userdata', async (req, res) => {
             password = EXCLUDED.password
         returning *
         `,
-        [username, email, password]
+        [username, email, hashedPassword]
     );
 
     res.status(200).json({
