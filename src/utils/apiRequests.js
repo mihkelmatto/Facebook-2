@@ -1,8 +1,4 @@
 /*
-    THIS IS FOR FRONTEND
-*/
-
-/*
     Simplifies http requests
     - Every request can be accessed with a keyword defined in apiUrl
     

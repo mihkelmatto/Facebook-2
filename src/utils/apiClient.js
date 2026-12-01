@@ -1,13 +1,9 @@
 /*
-    THIS IS FOR FRONTEND
-*/
-
-/*
     All get/update functions that will be needed in frontend.
-    dataAccess -> apiClient -> server
+    apiClient -> apiRequests -> server
 */
 
-import { get, put } from "./apiClient.js";
+import { get, put } from "./apiRequests.js";
 
 // const data = await updateUser("Severus Snape", "severus@gmail.com", "123");
 // const data = await getUserData("severus@gmail.com", "123");

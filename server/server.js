@@ -1,14 +1,31 @@
 import express from 'express';
-import { pool } from './database.js';
+import { initDatabase, pool } from './database.js';
 
 const app = express(); 
 app.use(express.json());
+await startServer();
+
+async function startServer(){
+    try{
+        await initDatabase();
+
+        app.listen(3000, () =>{
+            console.log("server listening on port 3000");
+        });
+    }
+    catch(error){
+        console.error("Server startup failed: ", error);
+        process.exit(1);
+    }
+}
+
 
 /*
     Updates or creates a user
     - if email exists: update
     - else: create
 */
+
 app.put('/api/userdata', async (req, res) => {
     const {username, email, password} = req.body;
 
@@ -167,8 +184,4 @@ app.get('/api/likedata', async (req, res) => {
     })
 
     console.log(`Request processed: ${req.url}`);
-});
-
-app.listen(3000, () =>{
-    console.log("server listening on port 3000");
 });
