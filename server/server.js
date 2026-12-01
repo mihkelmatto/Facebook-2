@@ -162,7 +162,7 @@ app.get('/api/postsdata', async (req, res) => {
 });
 
 /*
-    Finds likedata for a single post, and if the user has liked it
+    Finds like count for the given post and if the user has liked it
 */
 app.get('/api/likedata', async (req, res) => {
     const { userid, postid } = req.query;
@@ -180,7 +180,7 @@ app.get('/api/likedata', async (req, res) => {
     res.status(200).json({
         success: true,
         isLiked: isLiked,
-        data: result.rows
+        likes: result.rowCount
     })
 
     console.log(`Request processed: ${req.url}`);

@@ -18,7 +18,7 @@ console.log(data);
 async function getUserData(email, password){
     return await get(
         "USERDATA",
-        { email: email }
+        { email: email, password: password }
     );
 }
 

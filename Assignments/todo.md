@@ -3,8 +3,6 @@ The main aim of this homework is to assess your capabilities concerning the use 
 
 a "protected" page means that only authenticated users can reach/access it.
 
-Postgresql password: Facebook2
-
 ## Home
 - is a protected page
 - automatically fetches and presents all posts from the database (1 point)
