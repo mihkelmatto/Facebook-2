@@ -6,7 +6,6 @@ a "protected" page means that only authenticated users can reach/access it.
 ## Home
 - is a protected page
 - automatically fetches and presents all posts from the database (1 point)
-- each listed post should be clickable, on which it should redirect you to a "post" page. (0.5 points)
 
 - includes a button that deletes all posts from the database (2 points)
 
@@ -15,6 +14,7 @@ a "protected" page means that only authenticated users can reach/access it.
 - should fetch and present a specific post from the database (1 point)
 - button to update the post
 - button to delete the post
+- home: each listed post should be clickable, on which it should redirect you to a "post" page. (0.5 points)
 
 ## addpost
 - is a protected page (0.5 points)
@@ -25,8 +25,8 @@ a "protected" page means that only authenticated users can reach/access it.
 + home includes a link to addpost (0.5 points)
 + contains basic contact us information
 
-- on register, sends the credentials to the server (2 points)
-    - the server checks if the user exists, and if not, adds the information to the database 
++ on register, sends the credentials to the server (2 points)
+    + the server checks if the user exists, and if not, adds the information to the database 
 
 # other
 - implement JWT tokens

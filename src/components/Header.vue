@@ -4,7 +4,7 @@
             <ul>
                 <li><RouterLink to="home">Home</RouterLink></li>
                 <li><RouterLink to="addPost">Add Post</RouterLink></li>
-                <li><RouterLink to="/contact-us">Contact Us</RouterLink></li>
+                <li><RouterLink to="contactUs">Contact Us</RouterLink></li>
             </ul>
 
             <div class="profile-dropdown" :class="{ active: dropdownActive }">

@@ -7,7 +7,7 @@ import HomeView from '@/views/HomeView.vue';
 import AddPostView from '@/views/AddPostView.vue';
 import LoginView from '@/views/LoginView.vue';
 import SignupView from '@/views/SignupView.vue';
-import ContactUs from '@/views/ContactUs.vue';
+import ContactUsView from '@/views/ContactUsView.vue';
 
 
 const routes = [
@@ -39,7 +39,7 @@ const routes = [
   {
     path: '/contactUs',
     name: 'contactUs',
-    component: ContactUs
+    component: ContactUsView
   },
 ]
 
