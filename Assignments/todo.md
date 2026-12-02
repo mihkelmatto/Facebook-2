@@ -19,17 +19,14 @@ a "protected" page means that only authenticated users can reach/access it.
 ## addpost
 - is a protected page (0.5 points)
 
-## Contact us
-- contains basic contact us information
-
-## Signup
-- on register, sends the credentials to the server (2 points)
-    - the server checks if the user exists, and if not, adds the information to the database 
-
 ## done
 + on login, authenticates the user and redirects to home. (2 points)
 + home includes a functional logout button which redirects to login (1 point)
 + home includes a link to addpost (0.5 points)
++ contains basic contact us information
+
+- on register, sends the credentials to the server (2 points)
+    - the server checks if the user exists, and if not, adds the information to the database 
 
 # other
 - implement JWT tokens

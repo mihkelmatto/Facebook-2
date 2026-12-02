@@ -37,7 +37,7 @@ const routes = [
     component: SignupView
   },
   {
-    path: '/contact-us',
+    path: '/contactUs',
     name: 'contactUs',
     component: ContactUs
   },

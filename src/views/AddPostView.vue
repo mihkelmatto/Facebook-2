@@ -44,7 +44,6 @@
     import Header from '@/components/Header.vue';
     import Footer from '@/components/Footer.vue';
 
-    import { ref } from 'vue';
     import router from '@/router';
     import { imageInputSVG } from '@/assets/svg.js';
 
