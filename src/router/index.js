@@ -7,6 +7,8 @@ import HomeView from '@/views/HomeView.vue';
 import AddPostView from '@/views/AddPostView.vue';
 import LoginView from '@/views/LoginView.vue';
 import SignupView from '@/views/SignupView.vue';
+import ContactUs from '@/views/ContactUs.vue';
+
 
 const routes = [
   {
@@ -33,7 +35,12 @@ const routes = [
     path: '/signup',
     name: 'signup',
     component: SignupView
-  }
+  },
+  {
+    path: '/contact-us',
+    name: 'contactUs',
+    component: ContactUs
+  },
 ]
 
 const router = createRouter({
