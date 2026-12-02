@@ -32,13 +32,9 @@ a "protected" page means that only authenticated users can reach/access it.
     - the server checks if the user exists, and if not, adds the information to the database 
     - the page should look close enough the the figure
 
-## login
-- on login, authenticates the user and redirects to home. (2 points)
-    + the login page should contain a button that redirects to signup
-    - the page should look close enough to the figure
-
 ## done
-
++ on login, authenticates the user and redirects to home. (2 points)
 
 # other
+- implement JWT tokens
 - add loading variables // queue to stores.

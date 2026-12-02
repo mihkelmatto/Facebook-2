@@ -69,7 +69,7 @@
     import { ref } from 'vue';
     import router from '@/router';
     import { eyeShownSVG, eyeHiddenSVG } from '@/assets/svg.js';
-    import { authenticate } from '@/utils/auth.js';
+    import { auth } from '@/utils/apiClient.js';
 
     const showPassword = ref(false);
 
@@ -89,25 +89,24 @@
         if(action === "login"){
             await login(email, password);
         }
-        else if(action === "register"){
-            await register(email, password);
-        }
     }
 
     async function login(email, password){
-        const [authenticated, userid] = await authenticate(email, password);
+        const response = await auth(email, password);
+        const authenticated = response.data.authenticated;
 
-        if(!authenticated){
-            console.log("Authentication failed");
+        if(authenticated){
+            console.log("login successful");
+            router.push('home');
             return;
         }
         
-        console.log("login successful");
-        router.push('home');
+        console.log("Authentication failed");
+        return;
     }
 
-    async function register(email, password){
-        console.log("register successful");
+    async function register(){
+        console.log("redirecting to signup");
         router.push('signup');
     }
 
@@ -115,7 +114,6 @@
         console.log("forgot password");
         router.push('home');
     }
-
 </script>
 
 <style scoped>
