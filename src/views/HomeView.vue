@@ -20,7 +20,7 @@
     const posts = ref(postsStore.postsFormatted);
 
     onMounted(async () => {
-        postsStore.init();
+        await postsStore.init();
     })
 </script>
 

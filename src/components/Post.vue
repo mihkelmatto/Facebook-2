@@ -39,10 +39,6 @@
 
 <script setup>
     import { likeSVG } from '@/assets/svg';
-    import { useUserStore } from '@/stores/userStore';
-    import { updateLikeData } from '@/utils/apiClient';
-
-    const userStore = useUserStore();
 
     const { post } = defineProps({
         post: Object
@@ -52,7 +48,6 @@
         post.liked = !post.liked;
         post.likecount += (post.liked ? 1 : -1);
         
-        const response = await updateLikeData(userStore.userid, post.id, post.liked);
         console.log("Like data updated: ");
         console.log(response);
         console.log();

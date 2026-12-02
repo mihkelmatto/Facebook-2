@@ -5,17 +5,16 @@
 
 import { get, put, post } from "./apiRequests.js";
 /*
-const data = await getPostsData();
 const data = await updateLikeData(1, 1, true);
-const data = await getPost(1);
+const data = await getPost(1, 3);
 const data = await deletePost(1);
 const data = await deletePosts();
 const data = await auth("severus@gmail.com", "123");
 const data = await updatePost(-1, 1, "post2");
-const data = await getLikeData(1, 1);
 const data = await getUserData("severus@gmail.com");
 const data = await updateUser("Albus Percival Wulfric Brian Dumbledore", "albus@gmail.com", "123");
 
+const data = await getPostsData(3);
 console.log(data);
 */
 
@@ -41,10 +40,10 @@ export async function deletePosts(){
     );
 }
 
-export async function getPostData(postid){
+export async function getPostData(postid, userid){
     return await get(
         "POSTDATA",
-        {postid: postid}
+        { postid: postid, userid: userid }
     );
 }
 
@@ -55,24 +54,12 @@ export async function getUserData(email){
     );
 }
 
-export async function getPostsData(){
+export async function getPostsData(userid){
     return await get(
         "POSTSDATA",
-        {}
+        { userid: userid }
     );
 }
-
-export async function getLikeData(userid, postid){
-    return await get(
-        "LIKEDATA",
-        { userid, postid }
-    );
-}
-
-/*
-    if the email exists: update
-    if the email is new: create
-*/
 
 export async function updateUser(email, username, password){
     return await put(
@@ -85,12 +72,6 @@ export async function updateUser(email, username, password){
     );
 }
 
-/*
-    required values by action (use -1 for missing values):
-    - update:     id, description
-    - new:        userid, description
-*/
-
 export async function updatePost(id = -1, userid = -1, description){
     return await put(
         "POSTSDATA",
@@ -101,9 +82,7 @@ export async function updatePost(id = -1, userid = -1, description){
         }
     );
 }
-/*
-    can add or delete likes (based on liked = true/false)
-*/
+
 export async function updateLikeData(userid, postid, liked){
     return await put(
         "LIKEDATA",

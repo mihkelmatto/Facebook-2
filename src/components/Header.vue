@@ -28,12 +28,17 @@
     import { RouterLink } from 'vue-router';
     import router from '@/router';
     import { useUserStore } from '@/stores/userStore';
+    import { usePostsStore } from '@/stores/postsStore';
 
     const userStore = useUserStore();
+    const postsStore = usePostsStore();
+
     const dropdownActive = ref(false);
 
     async function logout(){
-        userStore.clearActiveUser();
+        userStore.clear();
+        postsStore.clear();
+
         console.log("logging out");
         router.push("login");
     }

@@ -2,41 +2,49 @@ import { defineStore } from "pinia";
 import { useUserStore } from "./userStore";
 import { getPostImg, getUserImg } from "@/config";
 import { ref } from "vue";
-import { getLikeData, getPostsData } from "@/utils/apiClient";
+import { getPostData, getPostsData } from "@/utils/apiClient";
 
 
 export const usePostsStore = defineStore('posts', setup);
 
 function setup(){
     const userStore = useUserStore();
-
     const postsFormatted = ref([]);
-    const initialized = ref(false);
 
     async function init(){
-        await refresh();
-        initialized.value = true;
+        await refreshPosts();
         console.log("postsStore initialized");
     }
 
-    async function refresh(){
-        const activeUID = userStore.id;
+    function clear(){
+        postsFormatted.value.length = 0;
+    }
+
+    async function refreshPosts(){
+        const activeUID = userStore.userid;
         postsFormatted.value.length = 0;
         
-        const postsData = await getPostsData();
+        const postsData = await getPostsData(activeUID);
 
         for(let post of postsData.data){
             postsFormatted.value.push(await formatPost(post, activeUID));
         }
 
-        if(initialized.value) console.log("postsStore refreshed");
+        console.log("postsStore refreshed");
     }
 
-    async function formatPost(post, activeUID){
-        const likeData = await getLikeData(activeUID, post.id);
+    async function refreshPost(postid){
+        const postData = await getPostData(postid, userStore.userid);
+        if(!postData.success){
+            console.log("postsStore: post refresh failed - database request");
+            return;
+        }
 
-        console.log(likeData);
+        const postIndex = postsFormatted.value.findIndex(post => post.id === postid);
+        postsFormatted.value[postIndex] = await formatPost(postData);
+    }
 
+    async function formatPost(post){
         const postFormatted = {
             "id": post.id,
             "userimg": getUserImg(post.userid),
@@ -44,8 +52,8 @@ function setup(){
             "date": formatDate(post.time_created),
             "description": post.description,
             "img": getPostImg(post.id),
-            "liked": likeData.isLiked,
-            "likecount": likeData.likes,
+            "liked": post.user_liked,
+            "likecount": post.likes,
         };
 
         return postFormatted;
@@ -69,7 +77,8 @@ function setup(){
     }
 
     return {
-        init, initialized, refresh,
+        init, clear,
+        refreshPosts, refreshPost,
         postsFormatted
     };
 }

@@ -239,15 +239,37 @@ app.get('/api/userdata', async (req, res) => {
 
 /*
     finds all posts's data
+    - SQL query makes following changes to original posts table:
+        - added users.username
+        - added likes       (count of all likes on the post)
+        - added user_liked  (true if user with the given id has liked the post)
+
+    - table (id, userid, username, time_created, description, likes, user_liked)
 */
 
 app.get('/api/postsdata', async (req, res) => {
+    const { userid } = req.query;
 
     const result = await pool.query(
         `
-        select p.id, u.username, p.time_created, p.description from posts p
+        select
+            p.id, u.id as userid, u.username, p.time_created,
+            p.description,
+            coalesce(likes.likes, 0)::integer as likes,
+            coalesce(likes.user_liked, false) as user_liked
+        from posts p
         left join users u on p.userid = u.id
-        `
+        left join (
+        select
+            l.postid,
+            count(l.userid) as likes,
+            bool_or(l.userid = $1) as user_liked
+        from post_likes l
+        group by l.postid
+        order by l.postid asc
+        ) likes on p.id = likes.postid
+        `,
+        [userid]
     );
 
     res.status(200).json({
@@ -258,44 +280,33 @@ app.get('/api/postsdata', async (req, res) => {
 });
 
 /*
-    Finds like count for the given post and if the user has liked it
-*/
-
-app.get('/api/likedata', async (req, res) => {
-    const { userid, postid } = req.query;
-    
-    const result = await pool.query(
-        `select * from post_likes
-        where postid = $1`,
-        [postid]
-    );
-
-    const isLiked = result.rows.some(
-        like => like.userid == userid
-    );
-
-    res.status(200).json({
-        success: true,
-        isLiked: isLiked,
-        likes: result.rowCount
-    })
-
-    console.log(`Request processed: ${req.url}`);
-});
-
-/*
     Finds the data of a specific post
 */
 
 app.get('/api/postdata', async (req, res) => {
-    const { postid } = req.query;
+    const { postid, userid } = req.query;
 
     const result = await pool.query(
         `
-        select * from posts
-        where id = $1
+        select
+            p.id, u.username, p.time_created,
+            p.description,
+            coalesce(likes.likes, 0) as likes,
+            coalesce(likes.user_liked, false) as user_liked
+        from posts p
+        left join users u on p.userid = u.id
+        left join (
+        select
+            l.postid,
+            count(l.userid) as likes,
+            bool_or(l.userid = $2) as user_liked
+        from post_likes l
+        group by l.postid
+        order by l.postid asc
+        ) likes on p.id = likes.postid
+        where p.id = $1
         `,
-        [postid]
+        [postid, userid]
     );
 
     res.status(200).json({
