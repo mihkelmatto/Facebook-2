@@ -185,6 +185,12 @@ app.put('/api/postsdata', async (req, res) => {
 app.put('/api/likedata', async (req, res) => {
     const { userid, postid, liked } = req.body;
 
+    const response = {
+        success: false,
+        postid: postid,
+        liked: liked
+    };
+
     let result = {};
 
     if(liked){
@@ -194,6 +200,7 @@ app.put('/api/likedata', async (req, res) => {
             on conflict do nothing`,
             [userid, postid]
         );
+        response.success = true;
     }
     else{
         result = await pool.query(
@@ -202,12 +209,10 @@ app.put('/api/likedata', async (req, res) => {
             returning *`,
             [userid, postid]
         );
+        response.success = true;
     }
 
-    res.status(200).json({
-        success: true,
-        data: result.rows
-    })
+    res.status(200).json(response)
 
     console.log(`Request processed: ${req.url}`);
 })
@@ -227,7 +232,7 @@ app.get('/api/userdata', async (req, res) => {
 
     res.status(200).json({
         success: true,
-        data: result.rows
+        data: result.rows[0]
     })
     console.log(`Request processed: ${req.url}`);
 });
@@ -235,10 +240,14 @@ app.get('/api/userdata', async (req, res) => {
 /*
     finds all posts's data
 */
+
 app.get('/api/postsdata', async (req, res) => {
 
     const result = await pool.query(
-        `select * from posts`
+        `
+        select p.id, u.username, p.time_created, p.description from posts p
+        left join users u on p.userid = u.id
+        `
     );
 
     res.status(200).json({

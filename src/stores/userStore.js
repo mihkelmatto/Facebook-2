@@ -1,40 +1,33 @@
 import { defineStore } from "pinia";
-import { useDataStore } from "./dataStore";
-import { ref } from "vue";
-import profileIcon from '@/assets/images/profile-icon.jpg';
+import { computed, ref } from "vue";
+import { getUserImg } from "@/config";
 
 export const useUserStore = defineStore('user', setup);
 
 function setup(){
-    const dataStore = useDataStore();
-
     const userid = ref(-1);
-    const username = ref("");
     const email = ref("");
-    const userImg = ref(profileIcon);
+    const username = ref("");
+    const userImg = computed(() => getUserImg(userid.value));
 
-    const initialized = ref(false);
+    console.log(userImg.value);
+    console.log("userStore initialized");
 
-    async function init(id){
+    function setActiveUser(newUserID, newEmail, newUsername){
+        userid.value = newUserID;
+        email.value = newEmail;
+        username.value = newUsername;
+        console.log("UserStore: Active user set to: " + userid.value);
+    }
 
-        const data = dataStore.getUserData(id);
-    
-        if(data === null){
-            console.error("UserStore: user not found")
-            return;
-        }
-
-        userid.value = data.id;
-        username.value = data.username;
-        email.value = data.email;
-        userImg.value = await dataStore.getUserImg(id);
-
-        initialized.value = true;
-        console.log("userStore initialized");
+    function clearActiveUser(){
+        userid.value = -1;
+        username.value = "";
+        email.value = "";
     }
 
     return {
-        init, initialized,
-        userid, username, email, userImg
+        userid, username, email, userImg,
+        setActiveUser, clearActiveUser
     };
 }

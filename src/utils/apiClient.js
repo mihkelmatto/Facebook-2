@@ -6,18 +6,17 @@
 import { get, put, post } from "./apiRequests.js";
 /*
 const data = await updateUser("Severus Snape", "severus@gmail.com", "123");
-const data = await getUserData("severus@gmail.com", "123");
-const data = await updatePost(-1, 1, "post4");
 const data = await getPostsData();
 const data = await updateLikeData(1, 1, true);
-const data = await getLikeData(1, 1);
 const data = await getPost(1);
 const data = await deletePost(1);
 const data = await deletePosts();
 const data = await auth("severus@gmail.com", "123");
+const data = await updatePost(-1, 1, "post2");
+const data = await getLikeData(1, 1);
 
+const data = await getUserData("severus@gmail.com");
 console.log(data);
-
 */
 
 
@@ -49,10 +48,10 @@ export async function getPostData(postid){
     );
 }
 
-export async function getUserData(email, password){
+export async function getUserData(email){
     return await get(
         "USERDATA",
-        { email: email, password: password }
+        { email: email }
     );
 }
 

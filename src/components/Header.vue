@@ -32,6 +32,7 @@
     const dropdownActive = ref(false);
 
     async function logout(){
+        userStore.clearActiveUser();
         console.log("logging out");
         router.push("login");
     }

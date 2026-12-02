@@ -7,11 +7,7 @@ a "protected" page means that only authenticated users can reach/access it.
 - is a protected page
 - automatically fetches and presents all posts from the database (1 point)
 - each listed post should be clickable, on which it should redirect you to a "post" page. (0.5 points)
-- includes a functional logout button which redirects to login (1 point)
-    + redirects
-    - authentication
 
-+ includes a link to addpost (0.5 points)
 - includes a button that deletes all posts from the database (2 points)
 
 ## post
@@ -22,7 +18,6 @@ a "protected" page means that only authenticated users can reach/access it.
 
 ## addpost
 - is a protected page (0.5 points)
-- should look close enough to the figure
 
 ## Contact us
 - contains basic contact us information
@@ -30,10 +25,11 @@ a "protected" page means that only authenticated users can reach/access it.
 ## Signup
 - on register, sends the credentials to the server (2 points)
     - the server checks if the user exists, and if not, adds the information to the database 
-    - the page should look close enough the the figure
 
 ## done
 + on login, authenticates the user and redirects to home. (2 points)
++ home includes a functional logout button which redirects to login (1 point)
++ home includes a link to addpost (0.5 points)
 
 # other
 - implement JWT tokens

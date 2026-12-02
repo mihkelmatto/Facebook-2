@@ -69,8 +69,10 @@
     import { ref } from 'vue';
     import router from '@/router';
     import { eyeShownSVG, eyeHiddenSVG } from '@/assets/svg.js';
-    import { auth } from '@/utils/apiClient.js';
+    import { auth, getUserData } from '@/utils/apiClient.js';
+    import { useUserStore } from '@/stores/userStore';
 
+    const userStore = useUserStore();
     const showPassword = ref(false);
 
     function togglePassword(){
@@ -94,9 +96,19 @@
     async function login(email, password){
         const response = await auth(email, password);
         const authenticated = response.data.authenticated;
-
+        
         if(authenticated){
             console.log("login successful");
+            const userResponse = await getUserData(email);
+            const userData = userResponse.data;
+
+            if(!userResponse.success){
+                console.log("Database request failed");
+                return;
+            }
+            
+            userStore.setActiveUser(userData.id, userData.email, userData.username);
+
             router.push('home');
             return;
         }

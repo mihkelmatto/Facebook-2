@@ -39,28 +39,23 @@
 
 <script setup>
     import { likeSVG } from '@/assets/svg';
-    import { useDataStore } from '@/stores/dataStore';
     import { useUserStore } from '@/stores/userStore';
+    import { updateLikeData } from '@/utils/apiClient';
 
-    const dataStore = useDataStore();
     const userStore = useUserStore();
 
     const { post } = defineProps({
         post: Object
     })
 
-    // TODO: is there a better way to update stores?
-
-    function like(){
+    async function like(){
         post.liked = !post.liked;
         post.likecount += (post.liked ? 1 : -1);
         
-        if(post.liked){
-            dataStore.addLike(post.id, userStore.userid);
-        }
-        else{
-            dataStore.removeLike(post.id, userStore.userid);
-        }
+        const response = await updateLikeData(userStore.userid, post.id, post.liked);
+        console.log("Like data updated: ");
+        console.log(response);
+        console.log();
     }
 
 </script>

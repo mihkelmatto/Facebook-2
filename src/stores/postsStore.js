@@ -1,15 +1,13 @@
 import { defineStore } from "pinia";
-import { useDataStore } from "./dataStore";
-import { IMG_DIR } from "@/config";
-import { formatDate } from "@/utils/formatting";
 import { useUserStore } from "./userStore";
-import { fileExists } from "@/utils/files";
+import { getPostImg, getUserImg } from "@/config";
 import { ref } from "vue";
+import { getLikeData, getPostsData } from "@/utils/apiClient";
+
 
 export const usePostsStore = defineStore('posts', setup);
 
 function setup(){
-    const dataStore = useDataStore();
     const userStore = useUserStore();
 
     const postsFormatted = ref([]);
@@ -25,31 +23,49 @@ function setup(){
         const activeUID = userStore.id;
         postsFormatted.value.length = 0;
         
-        for(let post of dataStore.posts){
+        const postsData = await getPostsData();
+
+        for(let post of postsData.data){
             postsFormatted.value.push(await formatPost(post, activeUID));
         }
 
         if(initialized.value) console.log("postsStore refreshed");
     }
 
-    async function formatPost(post, activeUID){      
+    async function formatPost(post, activeUID){
+        const likeData = await getLikeData(activeUID, post.id);
+
+        console.log(likeData);
+
         const postFormatted = {
             "id": post.id,
-            "userimg": await dataStore.getUserImg(post.userid),
-            "username": dataStore.getUsername(post.userid),
+            "userimg": getUserImg(post.userid),
+            "username": post.username,
             "date": formatDate(post.time_created),
             "description": post.description,
-            "img": "",
-            "liked": dataStore.isLiked(post.id, activeUID),
-            "likecount": dataStore.getLikes(post.id),
+            "img": getPostImg(post.id),
+            "liked": likeData.isLiked,
+            "likecount": likeData.likes,
         };
 
-        const path = `${IMG_DIR}posts/${post.id}.jpg`;
-        if(await fileExists(path)){
-            postFormatted.img = path;
-        }
-
         return postFormatted;
+    }
+
+    /*
+        Returns a date in following format:
+        - locale: en-GB
+        - 21 October 2026 at 14:45
+    */
+
+    function formatDate(timestamp){
+        return new Date(timestamp).toLocaleString("en-GB", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+        });
     }
 
     return {

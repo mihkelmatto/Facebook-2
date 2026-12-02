@@ -63,7 +63,6 @@
             return;
         }
 
-
         if(passwordText.value.length != 0){
             return;
         }
