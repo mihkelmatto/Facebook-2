@@ -82,7 +82,7 @@
         }
 
         console.log('Signup successful:', email.value);
-        router.push('login');
+        router.push('home');
     }
 
     function refreshPasswordText(){
