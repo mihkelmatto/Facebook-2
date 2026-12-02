@@ -18,6 +18,8 @@ const apiUrl = (api) => {
             return BASE_URL + "api/likedata";
         case "AUTH":
             return BASE_URL + "api/auth";
+        case "POSTDATA":
+            return BASE_URL + "api/postdata"
         default:
             return "";
     }

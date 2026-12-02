@@ -7,12 +7,13 @@ import { get, put, post } from "./apiRequests.js";
 
 // const data = await updateUser("Severus Snape", "severus@gmail.com", "123");
 // const data = await getUserData("severus@gmail.com", "123");
-// const data = await updatePost(1, -1, "new description text");
+// const data = await updatePost(-1, 1, "post4");
 // const data = await getPostsData();
 // const data = await updateLikeData(1, 1, true);
 // const data = await getLikeData(1, 1);
-
-const data = await auth("severus@gmail.com", "123");
+// const data = await auth("severus@gmail.com", "123");
+// const data = await deletePost(1);
+const data = await deletePosts();
 
 console.log(data);
 
@@ -23,24 +24,45 @@ async function auth(email, password){
     );
 }
 
+async function deletePost(postid){
+    return await post(
+        "POSTSDATA",
+        JSON.stringify({action: "deletepost", postid: postid})
+    );
+}
+
+async function deletePosts(){
+    return await post(
+        "POSTSDATA",
+        JSON.stringify({ action: "deleteall"})
+    );
+}
+
+async function getPostData(postid){
+    return await get(
+        "POSTDATA",
+        {postid: postid}
+    );
+}
+
 async function getUserData(email, password){
     return await get(
         "USERDATA",
-        JSON.stringify({ email: email, password: password })
+        { email: email, password: password }
     );
 }
 
 async function getPostsData(){
     return await get(
         "POSTSDATA",
-        JSON.stringify({})
+        {}
     );
 }
 
 async function getLikeData(userid, postid){
     return await get(
         "LIKEDATA",
-        JSON.stringify({ userid, postid })
+        { userid, postid }
     );
 }
 
@@ -48,6 +70,7 @@ async function getLikeData(userid, postid){
     if the email exists: update
     if the email is new: create
 */
+
 async function updateUser(username, email, password){
     return await put(
         "USERDATA",

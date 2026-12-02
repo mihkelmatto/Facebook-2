@@ -27,6 +27,46 @@ async function startServer(){
 }
 
 /*
+    action: "deleteall" : delete all posts from database
+    action: "deletepost": delete a specific post from database
+*/
+
+app.post('/api/postsdata', async (req, res) => {
+
+    const { action, postid } = req.body;
+
+    const response = {
+        success: false,
+        data: []
+    };
+
+    if(action == "deleteall"){
+        const result = await pool.query(
+            `
+            truncate table posts, post_likes
+            restart identity
+            `
+        );
+
+        response.success = true;
+    }
+    else if(action == "deletepost"){
+        const result = await pool.query(
+            `
+            delete from posts
+            where id = $1
+            `,
+            [postid]
+        );
+        response.success = true;
+        response.data = result.rows;
+    }
+
+    res.status(200).json(response);
+    console.log(`Request processed: ${req.url}`);
+});
+
+/*
     Authenticates an existing user
 */
 
@@ -206,6 +246,7 @@ app.get('/api/postsdata', async (req, res) => {
 /*
     Finds like count for the given post and if the user has liked it
 */
+
 app.get('/api/likedata', async (req, res) => {
     const { userid, postid } = req.query;
     
@@ -225,5 +266,27 @@ app.get('/api/likedata', async (req, res) => {
         likes: result.rowCount
     })
 
+    console.log(`Request processed: ${req.url}`);
+});
+
+/*
+    Finds the data of a specific post
+*/
+
+app.get('/api/postdata', async (req, res) => {
+    const { postid } = req.query;
+
+    const result = await pool.query(
+        `
+        select * from posts
+        where id = $1
+        `,
+        [postid]
+    );
+
+    res.status(200).json({
+        success: true,
+        data: result.rows
+    })
     console.log(`Request processed: ${req.url}`);
 });
