@@ -47,13 +47,14 @@
 <script setup>
     import { ref } from 'vue';
     import router from '@/router';
+    import { updateUser } from '@/utils/apiClient.js';
 
     const email = ref('');
     const password = ref('');
     const passwordText = ref ("8–14 characters; starts with an uppercase letter; at least two lowercase letters, one number and one underscore (_).");
     const emailError = ref('');
 
-    function handleSubmit() {
+    async function handleSubmit() {
         refreshPasswordText();
         emailError.value = '';
 
@@ -67,8 +68,21 @@
             return;
         }
 
+        const username = email.value.split('@')[0];
+
+        const response = await updateUser(
+            username,
+            email.value,
+            password.value
+        );
+
+        if (!response.success) {
+            emailError.value = 'Registration failed. Please try again.';
+            return;
+        }
+
         console.log('Signup successful:', email.value);
-        router.push('home');
+        router.push('login');
     }
 
     function refreshPasswordText(){
