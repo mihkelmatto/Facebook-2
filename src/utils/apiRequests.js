@@ -38,7 +38,7 @@ export async function put(api, body){
         headers: {
             'Content-Type': 'application/json'
         },
-        body: body
+        body: JSON.stringify(body)
     }
 
     return await request(apiUrl(api), req);
@@ -50,7 +50,7 @@ export async function post(api, body){
         headers: {
             'Content-Type': 'application/json'
         },
-        body: body
+        body: JSON.stringify(body)
     }
 
     return await request(apiUrl(api), req);

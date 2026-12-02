@@ -113,11 +113,11 @@ app.post('/api/auth', async (req, res) => {
 */
 
 app.put('/api/userdata', async (req, res) => {
-    const {username, email, password} = req.body;
+    const {email, username, password} = req.body;
     const hashedPassword = await argon2.hash(password);
 
     const result = await pool.query(
-        `insert into users(username, email, password)
+        `insert into users(email, username, password)
         values ($1, $2, $3)
         on conflict (email)
         do update set
@@ -125,7 +125,7 @@ app.put('/api/userdata', async (req, res) => {
             password = EXCLUDED.password
         returning *
         `,
-        [username, email, hashedPassword]
+        [email, username, hashedPassword]
     );
 
     res.status(200).json({
