@@ -3,9 +3,6 @@ The main aim of this homework is to assess your capabilities concerning the use 
 
 a "protected" page means that only authenticated users can reach/access it.
 
-## Home
-- includes a button that deletes all posts from the database (2 points)
-
 ## post
 - should fetch and present a specific post from the database (1 point)
 - button to update the post
@@ -21,6 +18,4 @@ a "protected" page means that only authenticated users can reach/access it.
     + the server checks if the user exists, and if not, adds the information to the database 
 + automatically fetches and presents all posts from the database (1 point)
 + protected pages (1 points)
-
-# other
-- add loading variables // queue to stores.
++ home includes a button that deletes all posts from the database (2 points)
