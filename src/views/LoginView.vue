@@ -27,9 +27,10 @@
                 <button
                     type="button"
                     class="password-toggle"
-                    @click="togglePassword"
                     :aria-label="showPassword ? 'Hide password' : 'Show password'"
-                    :aria-pressed="showPassword">
+                    :aria-pressed="showPassword"
+                    @click="togglePassword"
+                    >
 
                     <svg
                         class="eyeIcon"
@@ -57,8 +58,8 @@
             </div>
     
             <a
-                @click="forgotPassword"
-                class="forgot-password">
+                class="forgot-password"
+                @click="forgotPassword">
                 Forgot password?
             </a>
         </form>
@@ -69,8 +70,8 @@
     import { ref } from 'vue';
     import router from '@/router';
     import { eyeShownSVG, eyeHiddenSVG } from '@/assets/svg.js';
-    import { auth, getUserData } from '@/utils/apiClient.js';
     import { useUserStore } from '@/stores/userStore';
+    import { post } from '@/utils/apiRequests';
 
     const userStore = useUserStore();
     const showPassword = ref(false);
@@ -94,15 +95,22 @@
     }
 
     async function login(email, password){
-        const response = await auth(email, password);
-        const authenticated = response.data.authenticated;
+        const response = await post(
+            "auth/login",
+            {
+                email: email,
+                password: password
+            });
+
+        console.log(response);
+
+        const authenticated = response.authenticated;
         
         if(authenticated){
             console.log("login successful");
-            const userResponse = await getUserData(email);
-            const userData = userResponse.data;
+            const userData = response.data;
 
-            if(!userResponse.success){
+            if(!response.success){
                 console.log("Database request failed");
                 return;
             }

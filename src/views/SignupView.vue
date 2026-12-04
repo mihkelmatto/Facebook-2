@@ -47,7 +47,7 @@
 <script setup>
     import { ref } from 'vue';
     import router from '@/router';
-    import { updateUser } from '@/utils/apiClient.js';
+    import { post } from '@/utils/apiRequests';
 
     const email = ref('');
     const password = ref('');
@@ -70,10 +70,9 @@
 
         const username = email.value.split('@')[0];
 
-        const response = await updateUser(
-            username,
-            email.value,
-            password.value
+        const response = await post(
+            "auth/register",
+            { email: email.value, username: username, password: password.value }
         );
 
         if (!response.success) {

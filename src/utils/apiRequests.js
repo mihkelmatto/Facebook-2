@@ -1,71 +1,88 @@
 /*
     Simplifies http requests
-    - Every request can be accessed with a keyword defined in apiUrl
+    - apiurl format can be found in the comments of server/routes/...
     
-    get(keyword, params)
-    put(keyword, body)
+    get(apiurl, params)
+    put(apiurl, body)
 */
 
-const BASE_URL = "http://localhost:3000/";
+const BASE_URL = "http://localhost:3000/api/";
 
-const apiUrl = (api) => {
-    switch(api){
-        case "USERDATA":
-            return BASE_URL + "api/userdata";
-        case "POSTSDATA":
-            return BASE_URL + "api/postsdata";
-        case "LIKEDATA":
-            return BASE_URL + "api/likedata";
-        case "AUTH":
-            return BASE_URL + "api/auth";
-        case "POSTDATA":
-            return BASE_URL + "api/postdata"
-        default:
-            return "";
-    }
-};
-
-export async function get(api, params = {}){
+export async function get(apiurl, params = {}){
     const query = new URLSearchParams(params).toString();
-    const url = apiUrl(api) + "?" + query;
+    const url = BASE_URL + apiurl + "?" + query;
 
-    return await request(url, {method: 'GET'});
+    const req = {
+        method: 'GET',
+        credentials: 'include'
+    }
+
+    return await request(url, req);
 }
 
-export async function put(api, body){
+export async function put(apiurl, body = {}){
+    const url = BASE_URL + apiurl;
     const req = {
         method: 'PUT',
+        credentials: 'include',
         headers: {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify(body)
     }
 
-    return await request(apiUrl(api), req);
+    return await request(url, req);
 }
 
-export async function post(api, body){
+export async function post(apiurl, body = {}){
+    const url = BASE_URL + apiurl;
     const req = {
         method: 'POST',
+        credentials: 'include',
         headers: {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify(body)
     }
 
-    return await request(apiUrl(api), req);
+    return await request(url, req);
+}
+
+export async function del(apiurl, body = {}){
+    const url = BASE_URL + apiurl;
+    const req = {
+        method: 'DELETE',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+    }
+
+    return await request(url, req);
 }
 
 async function request(url, req){
     try{
         const response = await fetch(url, req);
+
+        const data = await response.json();
         if(!response.ok){
             console.log(`Request failed: ${response.status}`);
-            return {};
+            return {
+                success: false,
+                status: response.status,
+                message: data.message || "Request failed",
+            };
         }
-        return await response.json();
+
+        return data;
     }
     catch(error){
         console.log(error);
+        return{
+            success: false,
+            message: "Network or parsing error"
+        }
     }
 }

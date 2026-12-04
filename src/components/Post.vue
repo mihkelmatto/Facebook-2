@@ -39,6 +39,7 @@
 
 <script setup>
     import { likeSVG } from '@/assets/svg';
+    import { post as postreq } from '@/utils/apiRequests.js';
 
     const { post } = defineProps({
         post: Object
@@ -47,6 +48,11 @@
     async function like(){
         post.liked = !post.liked;
         post.likecount += (post.liked ? 1 : -1);
+
+        const response = await postreq(
+            "posts/updatelike",
+            { postid: post.id, liked: post.liked }
+        );
         
         console.log("Like data updated: ");
         console.log(response);

@@ -8,6 +8,7 @@ import AddPostView from '@/views/AddPostView.vue';
 import LoginView from '@/views/LoginView.vue';
 import SignupView from '@/views/SignupView.vue';
 import ContactUsView from '@/views/ContactUsView.vue';
+import { post } from '@/utils/apiRequests';
 
 
 const routes = [
@@ -19,17 +20,19 @@ const routes = [
   {
     path: '/home',
     name: 'home',
-    component: HomeView
+    component: HomeView,
+    meta: { requiresAuth: true }
   },
   {
     path: '/addPost',
     name: 'addPost',
-    component: AddPostView
+    component: AddPostView,
+    meta: { requiresAuth: true }
   },
   {
     path: '/login',
     name: 'login',
-    component: LoginView
+    component: LoginView,
   },
   {
     path: '/signup',
@@ -39,13 +42,31 @@ const routes = [
   {
     path: '/contactUs',
     name: 'contactUs',
-    component: ContactUsView
+    component: ContactUsView,
+    meta: { requiresAuth: true }
   },
+  {
+      path: '/:pathMatch(.*)*',
+      redirect: '/'
+  }
 ]
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes
 })
+
+router.beforeEach(async (to) => {
+  if(!to.meta.requiresAuth){
+    return true;
+  }
+
+  const response = await post('auth/authenticate', {});
+  if (response.success && response.authenticated) {
+      return true;
+  }
+
+  router.push('login');
+});
 
 export default router;

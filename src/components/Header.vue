@@ -24,11 +24,12 @@
 </template>
 
 <script setup>
-    import { ref } from 'vue';
+    import { onBeforeMount, ref } from 'vue';
     import { RouterLink } from 'vue-router';
     import router from '@/router';
     import { useUserStore } from '@/stores/userStore';
     import { usePostsStore } from '@/stores/postsStore';
+    import { post } from '@/utils/apiRequests';
 
     const userStore = useUserStore();
     const postsStore = usePostsStore();
@@ -38,6 +39,7 @@
     async function logout(){
         userStore.clear();
         postsStore.clear();
+        await post('auth/logout', {});
 
         console.log("logging out");
         router.push("login");

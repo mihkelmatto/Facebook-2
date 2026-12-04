@@ -2,7 +2,7 @@ import { defineStore } from "pinia";
 import { useUserStore } from "./userStore";
 import { getPostImg, getUserImg } from "@/config";
 import { ref } from "vue";
-import { getPostData, getPostsData } from "@/utils/apiClient";
+import { get } from "@/utils/apiRequests";
 
 
 export const usePostsStore = defineStore('posts', setup);
@@ -24,7 +24,10 @@ function setup(){
         const activeUID = userStore.userid;
         postsFormatted.value.length = 0;
         
-        const postsData = await getPostsData(activeUID);
+        const postsData = await get(
+            "posts/all",
+            { userid: activeUID }
+        )
 
         for(let post of postsData.data){
             postsFormatted.value.push(await formatPost(post, activeUID));
@@ -34,7 +37,11 @@ function setup(){
     }
 
     async function refreshPost(postid){
-        const postData = await getPostData(postid, userStore.userid);
+        const postData = await get(
+            "posts/post",
+            { postid: postid }
+        );
+
         if(!postData.success){
             console.log("postsStore: post refresh failed - database request");
             return;
