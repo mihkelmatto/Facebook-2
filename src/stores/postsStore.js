@@ -1,9 +1,9 @@
+
 import { defineStore } from "pinia";
 import { useUserStore } from "./userStore";
 import { getPostImg, getUserImg } from "@/config";
 import { ref } from "vue";
 import { get } from "@/utils/apiRequests";
-
 
 export const usePostsStore = defineStore('posts', setup);
 
@@ -23,14 +23,19 @@ function setup(){
     async function refreshPosts(){
         const activeUID = userStore.userid;
         postsFormatted.value.length = 0;
-        
+
         const postsData = await get(
             "posts/all",
             { userid: activeUID }
-        )
+        );
+
+        if (!postsData.success) {
+            console.log("postsStore: failed to load posts");
+            return;
+        }
 
         for(let post of postsData.data){
-            postsFormatted.value.push(await formatPost(post, activeUID));
+            postsFormatted.value.push(await formatPost(post));
         }
 
         console.log("postsStore refreshed");
@@ -42,28 +47,36 @@ function setup(){
             { postid: postid }
         );
 
-        if(!postData.success){
-            console.log("postsStore: post refresh failed - database request");
-            return;
+        if(!postData.success || !postData.data.length){
+            console.log("postsStore: post refresh failed");
+            return null;
         }
 
-        const postIndex = postsFormatted.value.findIndex(post => post.id === postid);
-        postsFormatted.value[postIndex] = await formatPost(postData);
+        const formattedPost = await formatPost(postData.data[0]);
+
+        const postIndex = postsFormatted.value.findIndex(
+            post => String(post.id) === String(postid)
+        );
+
+        if(postIndex !== -1){
+            postsFormatted.value[postIndex] = formattedPost;
+        }
+
+        return formattedPost;
     }
 
     async function formatPost(post){
-        const postFormatted = {
-            "id": post.id,
-            "userimg": getUserImg(post.userid),
-            "username": post.username,
-            "date": formatDate(post.time_created),
-            "description": post.description,
-            "img": getPostImg(post.id),
-            "liked": post.user_liked,
-            "likecount": post.likes,
+        return {
+            id: post.id,
+            userid: post.userid,
+            userimg: getUserImg(post.userid),
+            username: post.username,
+            date: formatDate(post.time_created),
+            description: post.description,
+            img: getPostImg(post.id),
+            liked: post.user_liked,
+            likecount: post.likes,
         };
-
-        return postFormatted;
     }
 
     /*

@@ -1,31 +1,36 @@
+
 import { defineStore } from "pinia";
-import { computed, ref } from "vue";
-import { getUserImg } from "@/config";
+import { ref } from "vue";
 
-export const useUserStore = defineStore('user', setup);
-
-function setup(){
-    const userid = ref(-1);
+export const useUserStore = defineStore('user', () => {
+    const userid = ref(null);
     const email = ref("");
     const username = ref("");
-    const userImg = computed(() => getUserImg(userid.value));
+    const userImg = ref("");
+    const role = ref("user");
 
-    console.log("userStore initialized");
-
-    function setActiveUser(newUserID, newEmail, newUsername){
+    function setActiveUser(newUserID, newEmail, newUsername, newRole = "user") {
         userid.value = newUserID;
         email.value = newEmail;
         username.value = newUsername;
+        role.value = newRole;
     }
 
-    function clear(){
-        userid.value = -1;
-        username.value = "";
+    function clear() {
+        userid.value = null;
         email.value = "";
+        username.value = "";
+        userImg.value = "";
+        role.value = "user";
     }
 
     return {
-        userid, username, email, userImg,
-        setActiveUser, clear
+        userid,
+        email,
+        username,
+        userImg,
+        role,
+        setActiveUser,
+        clear
     };
-}
+});

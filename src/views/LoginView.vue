@@ -94,36 +94,37 @@
         }
     }
 
-    async function login(email, password){
+    
+    async function login(email, password) {
         const response = await post(
             "auth/login",
             {
                 email: email,
                 password: password
-            });
+            }
+        );
 
         console.log(response);
 
-        const authenticated = response.authenticated;
-        
-        if(authenticated){
-            console.log("login successful");
-            const userData = response.data;
-
-            if(!response.success){
-                console.log("Database request failed");
-                return;
-            }
-            
-            userStore.setActiveUser(userData.id, userData.email, userData.username);
-
-            router.push('home');
+        if (!response.success || !response.authenticated) {
+            console.log("Authentication failed:", response.message);
             return;
         }
-        
-        console.log("Authentication failed");
-        return;
+
+        const userData = response.data;
+
+        userStore.setActiveUser(
+            userData.userid,
+            userData.email,
+            userData.username,
+            userData.role
+        );
+
+        console.log("Login successful. User role:", userData.role);
+
+        router.push('home');
     }
+
 
     async function register(){
         console.log("redirecting to signup");
