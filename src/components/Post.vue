@@ -1,5 +1,5 @@
 <template>
-    <div class="post" @click="openPost">
+    <div class="post">
         <div class="post-header">
             <img
                 class="userimg"
@@ -20,7 +20,7 @@
         </div>
 
         <div class="post-footer">
-            <a @click.stop.prevent="like">
+            <a @click.prevent="like">
                 <svg 
                     class="likebutton"
                     :class="{ liked: post.liked }"
@@ -40,13 +40,6 @@
 <script setup>
     import { likeSVG } from '@/assets/svg';
     import { post as postreq } from '@/utils/apiRequests.js';
-    import { useRouter } from 'vue-router';
-
-    const router = useRouter();
-
-        function openPost(){
-            router.push(`/post/${post.id}`);
-        }
 
     const { post } = defineProps({
         post: Object
@@ -55,12 +48,10 @@
     async function like(){
         post.liked = !post.liked;
         post.likecount += (post.liked ? 1 : -1);
-        
 
         const response = await postreq(
             "posts/updatelike",
             { postid: post.id, liked: post.liked }
-            
         );
         
         console.log("Like data updated: ");
@@ -71,7 +62,6 @@
 </script>
 
 <style scoped>
-
     .post{
         --header-height: 60px;
         --footer-height: 40px;
@@ -88,8 +78,6 @@
 
         background-color: var(--bg-content);
 
-        cursor: pointer;
-        
         .post-header{
             display: flex;
             flex-direction: row;

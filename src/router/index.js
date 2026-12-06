@@ -9,7 +9,6 @@ import LoginView from '@/views/LoginView.vue';
 import SignupView from '@/views/SignupView.vue';
 import ContactUsView from '@/views/ContactUsView.vue';
 import { post } from '@/utils/apiRequests';
-import PostView from '@/views/PostView.vue';
 
 
 const routes = [
@@ -49,14 +48,7 @@ const routes = [
   {
       path: '/:pathMatch(.*)*',
       redirect: '/'
-  },
-  {
-    path: '/post/:id',
-    name: 'post',
-    component: PostView,
-    meta: { requiresAuth: true }
   }
-  
 ]
 
 const router = createRouter({

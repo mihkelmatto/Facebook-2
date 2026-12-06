@@ -1,4 +1,3 @@
-
 /*
     initDatabase creates tables to an existing database
 
@@ -58,14 +57,6 @@ export async function initDatabase(){
             `
         );
 
-        // Add user role (user or admin)
-        await pool.query(
-            `
-            ALTER TABLE users
-            ADD COLUMN IF NOT EXISTS role varchar(10) NOT NULL DEFAULT 'user';
-            `
-        );
-
         await pool.query(
             `
             CREATE TABLE IF NOT EXISTS posts(
@@ -73,7 +64,7 @@ export async function initDatabase(){
                 userid integer not null,
                 time_created timestamp not null default current_timestamp,
                 description varchar(5000) NOT NULL,
-
+                
                 foreign key (userid)
                     references users(id)
                     on delete cascade
@@ -86,13 +77,13 @@ export async function initDatabase(){
             CREATE TABLE IF NOT EXISTS post_likes(
                 userid integer not null,
                 postid integer not null,
-
+                
                 primary key (userid, postid),
-
+                
                 foreign key (userid)
                     references users(id)
                     on delete cascade,
-
+            
                 foreign key (postid)
                     references posts(id)
                     on delete cascade
