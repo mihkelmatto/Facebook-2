@@ -12,7 +12,7 @@
                 <p class="post-date">{{ post.date }}</p>
             </div>
 
-            <textarea>{{ post.description }}</textarea>
+            <textarea v-if="post">{{ post.description }}</textarea>
 
             <div class="form-footer" v-if="post">
                 <button
@@ -65,9 +65,10 @@
             "posts/post",
             { postid: id }
         );
+        console.log(response)
 
         if(!response.success){
-            router.push('home');
+            router.push({ name: 'home' });
         }
         
         post.value = response.data[0];

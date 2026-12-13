@@ -192,9 +192,9 @@ router.get('/post', authenticateToken, async (req, res) => {
         `,
         [postid, userid]
     );
-
+    
     res.status(200).json({
-        success: true,
+        success: (result.rowCount == 1) ? true : false,
         data: result.rows
     })
     console.log(`Request processed: ${req.url}`);
