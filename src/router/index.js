@@ -30,10 +30,11 @@ const routes = [
     component: AddPostView,
     meta: { requiresAuth: true }
   },
-    {
-    path: '/Post',
-    name: 'Post',
+  {
+    path: '/post/:id',
+    name: 'post',
     component: PostView,
+    props: true,
     meta: { requiresAuth: true }
   },
   {
@@ -55,12 +56,6 @@ const routes = [
   {
       path: '/:pathMatch(.*)*',
       redirect: '/'
-  },
-  {
-    path: '/post/:id',
-    name: 'post',
-    component: PostView,
-    meta: { requiresAuth: true }
   }
 ]
 

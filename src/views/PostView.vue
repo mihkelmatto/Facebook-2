@@ -12,20 +12,10 @@
                 <p class="post-date">{{ post.date }}</p>
             </div>
 
-            <textarea
-                v-if="post"
-                id="text-input"
-                name="description"
-                v-model="description"
-                :readonly="!canManage"
-                placeholder="Post description">
-            </textarea>
-
-            <p v-else class="loading">Loading post...</p>
+            <textarea>{{ post.description }}</textarea>
 
             <div class="form-footer" v-if="post">
                 <button
-                    v-if="canManage"
                     type="button"
                     class="button delete-button"
                     @click="deletePost">
@@ -33,7 +23,6 @@
                 </button>
 
                 <button
-                    v-if="canManage"
                     type="submit"
                     class="button form-submit">
                     Save changes
@@ -53,84 +42,61 @@
 </template>
 
 <script setup>
-    import { ref, computed, onMounted } from 'vue';
-    import { useRoute, useRouter } from 'vue-router';
+    import { ref, onMounted } from 'vue';
+    import router from '@/router';
 
     import Header from '@/components/Header.vue';
     import Footer from '@/components/Footer.vue';
 
-    import { usePostsStore } from '@/stores/postsStore';
-    import { useUserStore } from '@/stores/userStore';
+    import { post as postReq, del, get } from '@/utils/apiRequests';
 
-    import { post as postRequest, del } from '@/utils/apiRequests';
+    const props = defineProps({
+        id: { type: String, required: true }
+    })
 
-    const route = useRoute();
-    const router = useRouter();
-
-    const postsStore = usePostsStore();
-    const userStore = useUserStore();
-
-    const post = ref(null);
-    const description = ref('');
-
-    const canManage = computed(() => {
-        if (!post.value) {
-            return false;
-        }
-
-        return (
-            String(post.value.userid) === String(userStore.userid)
-            || userStore.role === 'admin'
-        );
-    });
+    const post = ref({});
 
     onMounted(async () => {
-        post.value = await postsStore.refreshPost(route.params.id);
+        await loadPost(props.id);
+    })
 
-        if (!post.value) {
-            router.push('/home');
-            return;
+    async function loadPost(id){
+        const response = await get(
+            "posts/post",
+            { postid: id }
+        );
+
+        if(!response.success){
+            router.push('home');
         }
+        
+        post.value = response.data[0];
+        console.log(response.data);
+    }
 
-        description.value = post.value.description;
-    });
 
     async function handleSubmit(){
-        if (!canManage.value) {
-            return;
-        }
 
-        const response = await postRequest(
+        const response = await postReq(
             'posts/updatepost',
             {
                 postid: post.value.id,
-                description: description.value
+                description: post.value.description
             }
         );
+
+        console.log(response)
 
         if (!response.success) {
             console.log('Post update failed:', response.message);
             return;
         }
 
-        await postsStore.refreshPosts();
-        post.value = await postsStore.refreshPost(route.params.id);
-
         console.log('Post updated');
+        router.push({ name: 'home' });
     }
 
     async function deletePost(){
-        if (!canManage.value) {
-            return;
-        }
-
-        const confirmed = window.confirm(
-            'Are you sure you want to delete this post?'
-        );
-
-        if (!confirmed) {
-            return;
-        }
 
         const response = await del(
             'posts/post',
@@ -142,8 +108,7 @@
             return;
         }
 
-        await postsStore.refreshPosts();
-        router.push('/home');
+        router.push({ name: 'home' });
     }
 </script>
 

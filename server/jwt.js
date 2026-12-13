@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken';
 
 const secret = "4872b8e79fdaa18f5fae4624555e43b27cd5e4ce3050197a89c09e3422d68793253ace0789ceda092bed8591b3909307c85080e92bf136d477eefeb6c9efc7f2";
-const maxAge = 5 * 60;
+const maxAge = 30 * 60;
 
 export const generateJWT = (userid) => {
     return jwt.sign(

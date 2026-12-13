@@ -42,22 +42,13 @@ function setup(){
             { postid: postid }
         );
 
-        if(!postData.success || !postData.data.length){
-            console.log("postsStore: post refresh failed");
-            return null;
+        if(!postData.success){
+            console.log("postsStore: post refresh failed - database request");
+            return;
         }
 
-        const formattedPost = await formatPost(postData.data[0]);
-
-        const postIndex = postsFormatted.value.findIndex(
-            post => String(post.id) === String(postid)
-        );
-
-        if(postIndex !== -1){
-            postsFormatted.value[postIndex] = formattedPost;
-        }
-
-        return formattedPost;
+        const postIndex = postsFormatted.value.findIndex(post => post.id === postid);
+        postsFormatted.value[postIndex] = await formatPost(postData);
     }
 
     async function formatPost(post){

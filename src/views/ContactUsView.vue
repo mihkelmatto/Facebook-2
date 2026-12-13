@@ -57,11 +57,7 @@
     import Header from '@/components/Header.vue';
     import Footer from '@/components/Footer.vue';
 
-        import {
-        emailSVG,
-        phoneSVG,
-        addressSVG
-    } from '@/assets/svg.js';
+    import { emailSVG, phoneSVG, addressSVG } from '@/assets/svg.js';
     
 </script>
 
