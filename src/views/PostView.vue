@@ -12,7 +12,7 @@
                 <p class="post-date">{{ post.date }}</p>
             </div>
 
-            <textarea v-if="post">{{ post.description }}</textarea>
+            <textarea v-if="post" v-model="input"></textarea>
 
             <div class="form-footer" v-if="post">
                 <button
@@ -31,7 +31,7 @@
                 <button
                     type="button"
                     class="button back-button"
-                    @click="router.push('/home')">
+                    @click="router.push({ name: 'home' })">
                     Back
                 </button>
             </div>
@@ -50,6 +50,8 @@
 
     import { post as postReq, del, get } from '@/utils/apiRequests';
 
+    const input = ref("");
+
     const props = defineProps({
         id: { type: String, required: true }
     })
@@ -65,16 +67,16 @@
             "posts/post",
             { postid: id }
         );
-        console.log(response)
+        console.log(input.value)
 
         if(!response.success){
             router.push({ name: 'home' });
         }
         
         post.value = response.data[0];
+        input.value = response.data[0].description;
         console.log(response.data);
     }
-
 
     async function handleSubmit(){
 
@@ -82,11 +84,11 @@
             'posts/updatepost',
             {
                 postid: post.value.id,
-                description: post.value.description
+                description: input.value
             }
         );
-
-        console.log(response)
+        console.log(input.value);
+        console.log(response);
 
         if (!response.success) {
             console.log('Post update failed:', response.message);

@@ -11,11 +11,6 @@ function setup(){
     const userStore = useUserStore();
     const postsFormatted = ref([]);
 
-    async function init(){
-        await refreshPosts();
-        console.log("postsStore initialized");
-    }
-
     function clear(){
         postsFormatted.value.length = 0;
     }
@@ -84,7 +79,7 @@ function setup(){
     }
 
     return {
-        init, clear,
+        clear,
         refreshPosts, refreshPost,
         postsFormatted
     };

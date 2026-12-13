@@ -106,7 +106,7 @@ router.post('/updatepost', authenticateToken, async (req, res) => {
     );
 
     res.status(200).json({
-        success: true,
+        success: (result.rowCount > 0) ? true : false,
         data: result.rows
     })
 

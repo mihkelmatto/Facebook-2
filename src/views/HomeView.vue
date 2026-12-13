@@ -24,7 +24,7 @@
     const posts = ref(postsStore.postsFormatted);
 
     onMounted(async () => {
-        await postsStore.init();
+        await postsStore.refreshPosts();
     })
 
     async function deletePosts(){
