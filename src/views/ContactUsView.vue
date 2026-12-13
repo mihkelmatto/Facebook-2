@@ -9,9 +9,10 @@
             
             <div class="form-body">
                 <div class="contact-item">
-                    <svg class="contact-icon" viewBox="0 0 24 24">
-                        <path d="M4 4h16v16H4z" />
-                        <path d="m4 5 8 7 8-7" />
+                    <svg
+                        class="contact-icon"
+                        viewBox="0 0 24 24"
+                        v-html="emailSVG">
                     </svg>
     
                     <div class="contact-info">
@@ -21,19 +22,10 @@
                 </div>
     
                 <div class="contact-item">
-                    <svg class="contact-icon" viewBox="0 0 24 24">
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2
-                        19.79 19.79 0 0 1-8.63-3.07
-                        19.5 19.5 0 0 1-6-6
-                        19.79 19.79 0 0 1-3.07-8.67
-                        A2 2 0 0 1 4.11 2h3
-                        a2 2 0 0 1 2 1.72
-                        c.12.96.36 1.9.7 2.8
-                        a2 2 0 0 1-.45 2.11L8.09 9.91
-                        a16 16 0 0 0 6 6l1.27-1.27
-                        a2 2 0 0 1 2.11-.45
-                        c.9.34 1.84.58 2.8.7
-                        A2 2 0 0 1 22 16.92z" />
+                    <svg
+                        class="contact-icon"
+                        viewBox="0 0 24 24"
+                        v-html="phoneSVG">
                     </svg>
     
                     <div class="contact-info">
@@ -43,10 +35,10 @@
                 </div>
     
                 <div class="contact-item">
-                    <svg class="contact-icon" viewBox="0 0 24 24">
-                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10
-                        a8 8 0 1 1 16 0Z" />
-                        <circle cx="12" cy="10" r="2.5" />
+                    <svg
+                        class="contact-icon"
+                        viewBox="0 0 24 24"
+                        v-html="addressSVG">
                     </svg>
     
                     <div class="contact-info">
@@ -64,6 +56,13 @@
 <script setup>
     import Header from '@/components/Header.vue';
     import Footer from '@/components/Footer.vue';
+
+        import {
+        emailSVG,
+        phoneSVG,
+        addressSVG
+    } from '@/assets/svg.js';
+    
 </script>
 
 <style scoped>

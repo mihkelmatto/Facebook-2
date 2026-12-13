@@ -1,5 +1,5 @@
 <template>
-    <div class="post">
+     <div class="post" @click="openPost">
         <div class="post-header">
             <img
                 class="userimg"
@@ -20,7 +20,7 @@
         </div>
 
         <div class="post-footer">
-            <a @click.prevent="like">
+            <a @click.stop.prevent="like">
                 <svg 
                     class="likebutton"
                     :class="{ liked: post.liked }"
@@ -40,6 +40,13 @@
 <script setup>
     import { likeSVG } from '@/assets/svg';
     import { post as postreq } from '@/utils/apiRequests.js';
+    import { useRouter } from 'vue-router';
+
+    const router = useRouter();
+    
+        function openPost(){
+            router.push(`/post/${post.id}`)
+        }
 
     const { post } = defineProps({
         post: Object
