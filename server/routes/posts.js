@@ -146,8 +146,9 @@ router.get('/all', authenticateToken, async (req, res) => {
             bool_or(l.userid = $1) as user_liked
         from post_likes l
         group by l.postid
-        order by l.postid asc
+        order by l.postid desc
         ) likes on p.id = likes.postid
+        order by p.time_created desc, p.id asc
         `,
         [userid]
     );

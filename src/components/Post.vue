@@ -85,6 +85,8 @@
 
         background-color: var(--bg-content);
 
+        cursor: pointer;
+
         .post-header{
             display: flex;
             flex-direction: row;
