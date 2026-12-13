@@ -1,5 +1,3 @@
-// router/index.js
-
 import { createRouter, createWebHistory } from 'vue-router';
 
 
@@ -10,7 +8,7 @@ import SignupView from '@/views/SignupView.vue';
 import ContactUsView from '@/views/ContactUsView.vue';
 import { post } from '@/utils/apiRequests';
 import PostView from '@/views/PostView.vue';
-
+import { useUserStore } from '@/stores/userStore';
 
 const routes = [
   {
@@ -65,16 +63,26 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to) => {
-  if(!to.meta.requiresAuth){
-    return true;
-  }
-
-  const response = await post('auth/authenticate', {});
-  if (response.success && response.authenticated) {
+  if(!to.name == "login" && !to.meta.requiresAuth){
       return true;
   }
 
-  router.push('login');
+  const response = await post('auth/authenticate', {});
+
+  if (response.success && response.authenticated) {
+    
+    const userStore = useUserStore();
+    const userData = response.data;
+    userStore.setActiveUser(userData.userid, userData.email, userData.username);
+    
+    if(to.name == 'login'){
+      router.push({name: 'home'});
+    }
+
+    return true;
+  }
+
+  router.push({name: 'login'});
 });
 
 export default router;
