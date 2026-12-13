@@ -6,19 +6,26 @@
 
 
 ## Project Setup
-
+1. install postgresql
+2. install nodejs
+3. install node dependencies:
 ```sh
 npm install
 ```
+4. create a user to the database, following the instructions at ./server/database.js <br>
+OR change the fields at database.js -> const pool
 
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
+## Running the project
+Run these in separate command lines
+1. run the server
 ```
-
-### Compile and Minify for Production
-
-```sh
-npm run build
+npm run dev:server
+```
+2. run the web page
+```
+npm run
+```
+3. open in browser:
+```
+http://localhost:5173/
 ```
