@@ -67,6 +67,10 @@ router.beforeEach(async (to) => {
       return true;
   }
 
+  if(to.name == "login"){
+    return true;
+  }
+
   const response = await post('auth/authenticate', {});
 
   if (response.success && response.authenticated) {
